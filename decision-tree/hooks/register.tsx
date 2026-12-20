@@ -469,7 +469,7 @@ ${a.context}
 Y me preguntabas: «${q.text}»
 Si te respondiera: «${reply}»
 
-¿Qué conlleva esa respuesta? No hagas nada todavía, sólo analiza. Responde en markdown, máximo 10 líneas, en el idioma de la pregunta, con estas partes en negrita: **Qué harías después**, **A favor**, **En contra / riesgos**, **Reversible**.`
+¿Qué conlleva esa respuesta? No hagas nada todavía, sólo analiza. Responde en markdown, breve (se lee en un panel lateral estrecho), en el idioma de la pregunta, con estas partes en negrita: **Qué harías después**, **A favor**, **En contra / riesgos**, **Reversible**.`
 
 const FORK_PROMPT = (a: DecisionAsk, q: DecisionQuestion, reply: string) => `[Rama de prueba de decision-tree: esta NO es mi respuesta definitiva]
 Tu última respuesta terminó así:
@@ -570,7 +570,7 @@ let latestTurn: string | undefined
 
 async function readQuestion($: EngineInterface, answer: string, turnId: string) {
   await update($, phase, () => 'reading')
-  const reply = await $.model.complete({ model: 'haiku', prompt: ASK_PROMPT(answer), maxTokens: 800 })
+  const reply = await $.model.complete({ model: 'haiku', prompt: ASK_PROMPT(answer), effort: 'low', maxTokens: 4000 })
   if (latestTurn !== turnId) return
   const found = reply.isAnswered ? parseQuestion(reply.text) : null
 
